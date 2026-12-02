@@ -5,7 +5,7 @@
 - `site/` — 대시보드 웹페이지 (GitHub Pages로 공개)
 - `site/data/salt_import_data.csv` — 대시보드가 읽는 자료
 - `scripts/fetch_kcs.py` — 관세청 API 수집 스크립트
-- `.github/workflows/update-data.yml` — 매일 08:07(KST) 자동 수집 → 사이트 갱신
+- `.github/workflows/update-data.yml` — 매일 08:07·17:07(KST) 자동 수집 → 사이트 갱신
 - `.github/workflows/deploy-on-push.yml` — `site/` 파일을 고치면 사이트 다시 올리기
 
 ## 처음 설정 (한 번만)
@@ -21,7 +21,7 @@
 6. 초록색 체크가 뜨면 사이트 주소에서 확인합니다:
    `https://<GitHub아이디>.github.io/salt-import-terminal/`
 
-이후에는 매일 오전 8시경 자동으로 수집·갱신됩니다. 실패하면 GitHub이 가입 이메일로 알려줍니다.
+이후에는 매일 오전 8시경과 오후 5시경 자동으로 수집·갱신됩니다. 실패하면 GitHub이 가입 이메일로 알려줍니다.
 
 ## 알아둘 점
 
