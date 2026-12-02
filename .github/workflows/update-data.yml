@@ -3,6 +3,7 @@ name: 관세청 소금 수입자료 매일 갱신
 on:
   schedule:
     - cron: "7 23 * * *"   # 매일 08:07 KST
+    - cron: "7 8 * * *"    # 매일 17:07 KST
   workflow_dispatch: {}
 
 permissions:
