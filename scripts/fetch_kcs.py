@@ -14,7 +14,7 @@ import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 ENDPOINT = "https://apis.data.go.kr/1220000/nitemtrade/getNitemtradeList"
-COUNTRIES = {"PK": "파키스탄", "CN": "중국", "AU": "호주"}
+COUNTRIES = {"PK": "파키스탄", "CN": "중국", "AU": "호주", "IN": "인도"}
 ITEMS = {
     "2501001020": "천일염",
     "2501001010": "암염",
@@ -93,9 +93,11 @@ def main():
 
     stamp = datetime.now(KST).strftime("%Y-%m-%d %H:%M:%S")
     fetched, errors = 0, []
+    have_cc = {k[1] for k in existing}
     for cc in COUNTRIES:
+        back = months_back if cc in have_cc else BACKFILL_MONTHS  # 새로 추가한 나라는 2년치를 처음부터 받음
         for hs in ITEMS:
-            for strt, end in month_ranges(months_back):
+            for strt, end in month_ranges(back):
                 try:
                     for r in fetch(key, cc, hs, strt, end):
                         r["updated_at"] = stamp
